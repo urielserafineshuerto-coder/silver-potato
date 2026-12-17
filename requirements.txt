@@ -1,0 +1,7 @@
+requests>=2.31
+websockets>=12.0
+tomli>=2.0; python_version < "3.11"
+uvloop>=0.19; sys_platform != "win32"
+pytest>=8.0
+hypothesis>=6.100
+streamlit[auth]>=1.68.0

@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "northline"
+version = "2.0.0"
+description = "Northline 2.0 — Event-driven, depth-aware, paper-only BNB arbitrage engine for Predict.fun"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "requests>=2.31",
+    "websockets>=12.0",
+    "tomli>=2.0; python_version < '3.11'",
+    "uvloop>=0.19; sys_platform != 'win32'",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "hypothesis>=6.100",
+]
+dashboard = [
+    "streamlit[auth]>=1.68.0",
+]
+
+[project.scripts]
+northline = "northline.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["northline*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-ra"

@@ -1,0 +1,81 @@
+# Northline 2.0 safe-by-default configuration.
+# Safety locks (venue, assets, paper_only) CANNOT be loosened at runtime.
+
+[safety]
+allowed_venue = "predict.fun"
+assets = ["BNB"]
+paper_only = true
+
+[predict_fun]
+mode = "replay"  # "replay" | "live_read_only"
+rest_base_url = "https://api.predict.fun"
+ws_url = "wss://ws.predict.fun/ws"
+api_key_env = "PREDICT_FUN_API_KEY"
+markets_path = "/v1/markets"
+orderbook_path_template = "/v1/markets/{market_id}/orderbook"
+ws_permessage_deflate = true
+request_timeout_s = 5.0
+max_requests_per_minute = 120
+throttle_threshold = 0.80
+
+[discovery]
+base_scan_interval_s = 15.0
+urgent_scan_interval_s = 3.0
+urgent_tte_threshold_s = 1800.0
+cache_ttl_s = 10.0
+min_market_liquidity_usd = "10.00"
+min_time_to_expiration_s = 0.0
+max_time_to_expiration_s = 2592000.0  # 30 days
+
+[orderbook]
+max_staleness_ms = 2500.0
+exclude_pending_settlement = true
+strict_crossed_check = true
+strict_complement_check = true
+
+[fees]
+referral_discount_verified = false
+referral_discount_fraction = "0.0"
+fee_buy_mode = "shares_by_price"  # "shares_by_price" | "direct_shares"
+
+[execution]
+slippage_buffer_bps = 10
+safety_buffer_usd = "0.02"
+max_slippage_bps = 250
+min_order_size = "1"
+max_sizing_breakpoints = 64
+default_execution_latency_ms = 120.0
+adverse_drift_bps_per_sec = 5
+settlement_delay_s = 7200.0
+passive_queue_decay = "0.25"
+partial_fill_probability = "0.05"
+leg_failure_probability = "0.01"
+
+[thresholds]
+min_guaranteed_profit_usd = "0.05"
+min_net_edge_bps = 15
+prefilter_min_edge_bps = 5
+min_settlement_confidence = "1.0"
+
+[risk]
+total_paper_capital_usd = "300.00"
+max_capital_per_opportunity_usd = "100.00"
+max_capital_per_market_usd = "150.00"
+max_concurrent_exposure_usd = "250.00"
+max_unhedged_exposure_usd = "25.00"
+max_series_concentration_pct = "0.60"
+daily_loss_limit_usd = "15.00"
+max_drawdown_pct = "0.10"
+
+[engine]
+max_queue_size = 4096
+worker_count = 4
+invalidation_grace_ms = 5.0
+max_latency_p99_ms = 250.0
+max_data_quality_error_rate = 0.25
+backpressure_drop_policy = "coalesce_stale"
+
+[storage]
+ledger_db_path = "northline_ledger.db"
+history_db_path = "northline_history.db"
+max_history_gap_ms = 5000.0

@@ -1,0 +1,12 @@
+@echo off
+setlocal
+cd /d "%~dp0"
+
+if not exist ".venv\Scripts\python.exe" (
+    echo [Northline 2.0] Creating virtual environment and installing dependencies...
+    python -m venv .venv
+    ".venv\Scripts\python.exe" -m pip install -r requirements.txt
+)
+
+echo [Northline 2.0] Starting dashboard on http://127.0.0.1:8501 (localhost-only)...
+".venv\Scripts\streamlit.exe" run streamlit_app.py --server.address=127.0.0.1 --server.port=8501
